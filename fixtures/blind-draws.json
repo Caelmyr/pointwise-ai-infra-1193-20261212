@@ -1,0 +1,6 @@
+[
+  {"token":"c01","action":"completion","design":"boost","chance":{"hits":1,"trials":1},"frame_revision":1},
+  {"token":"c02","action":"completion","design":"regular","chance":{"hits":1,"trials":4},"frame_revision":1},
+  {"token":"i01","action":"inline","design":"regular","chance":{"hits":1,"trials":1},"frame_revision":1},
+  {"token":"i02","action":"inline","design":"regular","chance":{"hits":1,"trials":1},"frame_revision":1}
+]

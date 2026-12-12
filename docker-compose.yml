@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:24332:8000"
+    volumes:
+      - runtime:/var/lib/blindroll
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=1).read()"]
+      interval: 10s
+      timeout: 2s
+      retries: 3
+volumes:
+  runtime:

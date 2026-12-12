@@ -1,0 +1,8 @@
+{
+  "revision": 1,
+  "title": "IDE prefetch rollout",
+  "actions": [
+    {"key": "completion", "label": "编辑器联想", "requests": 60},
+    {"key": "inline", "label": "行内建议", "requests": 20}
+  ]
+}

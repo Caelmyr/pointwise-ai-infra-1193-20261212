@@ -1,0 +1,6 @@
+[
+  {"token":"c01","reviewer":"green","sequence":1,"mark":"extra"},
+  {"token":"c02","reviewer":"green","sequence":1,"mark":"clean"},
+  {"token":"i01","reviewer":"blue","sequence":1,"mark":"clean"},
+  {"token":"i02","reviewer":"blue","sequence":1,"mark":"clean"}
+]

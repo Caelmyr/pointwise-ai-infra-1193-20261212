@@ -1,0 +1,6 @@
+[
+  {"action":"completion","event":"id-1"},
+  {"action":"completion","event":"id-2"},
+  {"action":"notebook","event":"id-1"},
+  {"action":"notebook","event":"id-2"}
+]

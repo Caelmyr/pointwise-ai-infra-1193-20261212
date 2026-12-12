@@ -1,0 +1,7 @@
+{
+  "card_id": "launch",
+  "approver": "release-desk",
+  "note": "Reviewed initial editor actions",
+  "exposure": "full",
+  "actions": ["completion", "inline"]
+}
