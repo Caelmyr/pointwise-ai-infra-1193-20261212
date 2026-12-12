@@ -1,0 +1,7 @@
+{
+  "card_id": "renewal-scoped-full",
+  "approver": "release-desk",
+  "note": "Strategy 1 scoped full: covered completion and inline stay at full strength; newly added notebook is held outside the frozen scope",
+  "exposure": "full",
+  "actions": ["completion", "inline"]
+}

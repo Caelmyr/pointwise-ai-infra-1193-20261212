@@ -3,7 +3,7 @@ import unittest
 
 from blindroll.experiments import fixture
 from blindroll.prefetch_gate import CardGate, GateRequest, canary_bucket, preview_requests, summarize
-from blindroll.release_cards import issue_card, read_order
+from blindroll.release_cards import Exposure, issue_card, read_order
 from blindroll.traffic_census import read_frame
 
 
@@ -59,3 +59,51 @@ class TestPrefetchGateTests(unittest.TestCase):
         self.assertEqual(tally["enabled"], 1)
         self.assertEqual(tally["by_action"], {"completion": 1})
         self.assertEqual(tally["reasons"], {"canary_partition": 3, "canary_selected": 1})
+
+    def test_full_card_scope_freezes_its_action_keys(self):
+        expanded = read_frame(fixture("expanded-frame.json"))
+        card = issue_card(read_order(fixture("operator-card.json")), self.frame, 5, {}, None).card
+        gate = CardGate(expanded, card)
+        for action in ("completion", "inline"):
+            result = gate.decision(GateRequest(action, "id-7"))
+            self.assertTrue(result.enabled)
+            self.assertEqual(result.exposure, Exposure.FULL)
+            self.assertEqual(result.reason, "operator_full")
+        held = gate.decision(GateRequest("notebook", "id-7"))
+        self.assertFalse(held.enabled)
+        self.assertEqual(held.exposure, Exposure.HOLD)
+        self.assertEqual(held.reason, "outside_card_scope")
+        self.assertEqual(held.card_id, "launch")
+
+    def test_scoped_canary_only_buckets_actions_named_on_the_card(self):
+        expanded = read_frame(fixture("expanded-frame.json"))
+        doc = fixture("operator-card.json")
+        doc.update(exposure="canary", actions=["completion"])
+        card = issue_card(read_order(doc), expanded, 6, {}, None).card
+        gate = CardGate(expanded, card)
+        canary = gate.decision(GateRequest("completion", "id-1"))
+        self.assertEqual(canary.exposure, Exposure.CANARY)
+        self.assertTrue(canary.enabled)
+        held = gate.decision(GateRequest("inline", "id-1"))
+        self.assertFalse(held.enabled)
+        self.assertEqual(held.reason, "outside_card_scope")
+        self.assertIsNone(held.bucket)
+
+    def test_hold_card_still_overrides_named_and_unnamed_actions(self):
+        expanded = read_frame(fixture("expanded-frame.json"))
+        doc = fixture("operator-card.json")
+        doc.update(exposure="hold", actions=[])
+        card = issue_card(read_order(doc), expanded, 7, {}, None).card
+        gate = CardGate(expanded, card)
+        for action in ("completion", "inline", "notebook"):
+            result = gate.decision(GateRequest(action, "id-2"))
+            self.assertFalse(result.enabled)
+            self.assertEqual(result.reason, "operator_hold")
+
+    def test_frozen_scope_is_stable_across_gate_rebuilds(self):
+        expanded = read_frame(fixture("expanded-frame.json"))
+        card = issue_card(read_order(fixture("operator-card.json")), self.frame, 5, {}, None).card
+        first = CardGate(expanded, card).decision(GateRequest("notebook", "id-9"))
+        rebuilt = CardGate(expanded, card).decision(GateRequest("notebook", "id-9"))
+        self.assertEqual(first.document(), rebuilt.document())
+        self.assertFalse(rebuilt.enabled)

@@ -1,0 +1,22 @@
+[
+  {"token": "rc01", "action": "completion", "design": "boost", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "rc02", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc03", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc04", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc05", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc06", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc07", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc08", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc09", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "rc10", "action": "completion", "design": "regular", "chance": {"hits": 1, "trials": 4}, "frame_revision": 1},
+  {"token": "ri01", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri02", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri03", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri04", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri05", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri06", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri07", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri08", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri09", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1},
+  {"token": "ri10", "action": "inline", "design": "regular", "chance": {"hits": 1, "trials": 1}, "frame_revision": 1}
+]

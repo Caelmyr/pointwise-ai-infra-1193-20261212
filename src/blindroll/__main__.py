@@ -18,7 +18,7 @@ def parse(argv):
     commands = command.add_subparsers(dest="command", required=True)
     for name in ("frame", "draws", "ballots", "publish", "route-preview"):
         commands.add_parser(name).add_argument("path", type=Path)
-    for name in ("readout", "reviewer-feed", "cards"):
+    for name in ("readout", "reviewer-feed", "cards", "calibration"):
         commands.add_parser(name)
     commands.add_parser("card").add_argument("card_id", nargs="?")
     route = commands.add_parser("route")
@@ -54,6 +54,8 @@ def invoke(desk, args):
             return loaders[action](json.load(source))
     if action == "readout":
         return desk.readout()
+    if action == "calibration":
+        return desk.calibration()
     if action == "reviewer-feed":
         return desk.reviewer_feed()
     if action == "cards":

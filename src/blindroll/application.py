@@ -1,6 +1,7 @@
 """Compose the release workflow on one consistent run snapshot."""
 
 from .blind_ballot import assess, assessment_summary, completed_draws, merge_ballots, read_ballots
+from .calibration import calibration
 from .draw_registry import design_summary, mask_draws, merge_draws, read_draws
 from .prefetch_gate import CardGate, read_request, render_preview, validate_preview
 from .quality_readout import readout
@@ -78,6 +79,13 @@ class ReleaseDesk:
         dashboard["designs"] = [row.document() for row in design_summary(drawings)]
         dashboard["generation"] = state.generation
         return dashboard
+
+    def calibration(self):
+        state = self.ledger.read()
+        drawings = sampled_events(state)
+        report = calibration(current_frame(state), assess(drawings, review_events(state))).document()
+        report["generation"] = state.generation
+        return report
 
     def reviewer_feed(self):
         state = self.ledger.read()

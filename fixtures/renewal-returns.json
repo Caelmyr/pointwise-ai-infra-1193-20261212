@@ -1,0 +1,23 @@
+[
+  {"token": "rc01", "reviewer": "green", "sequence": 1, "mark": "extra"},
+  {"token": "rc02", "reviewer": "green", "sequence": 1, "mark": "extra"},
+  {"token": "rc03", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc04", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc05", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc06", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc07", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc08", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc09", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "rc10", "reviewer": "green", "sequence": 1, "mark": "clean"},
+  {"token": "ri01", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri02", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri03", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri04", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri05", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri06", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri07", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri08", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri09", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri10", "reviewer": "blue", "sequence": 1, "mark": "clean"},
+  {"token": "ri10", "reviewer": "blue", "sequence": 2, "mark": "clean"}
+]

@@ -11,6 +11,7 @@ from .run_ledger import Ledger, LedgerError
 
 GET = {
     "/v1/readout": "readout",
+    "/v1/calibration": "calibration",
     "/v1/reviewer-feed": "reviewer_feed",
     "/v1/active-card": "active_card",
     "/v1/cards": "cards",

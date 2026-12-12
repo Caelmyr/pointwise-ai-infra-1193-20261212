@@ -24,6 +24,7 @@ class CardGate:
         self.revision = frame.revision
         self.active_actions = frozenset(cell.key for cell in frame.target)
         self.card = card
+        self.card_actions = frozenset() if card is None else frozenset(card.order.actions)
 
     def decision(self, req: GateRequest) -> Decision:
         if req.action not in self.active_actions:
@@ -33,6 +34,8 @@ class CardGate:
         mode = self.card.order.exposure
         if mode == Exposure.HOLD:
             return self._result(req, mode, False, "operator_hold")
+        if req.action not in self.card_actions:
+            return self._result(req, Exposure.HOLD, False, "outside_card_scope")
         if mode == Exposure.FULL:
             return self._result(req, mode, True, "operator_full")
         bucket = canary_bucket(req.event)
